@@ -1,0 +1,35 @@
+robot_toolbox v1.0.0
+====================
+
+构建信息
+--------
+编译日期: 2025-10-27
+编译器: GCC 11
+C++ 标准: C++14
+平台: Linux x86_64
+系统: Ubuntu 22.04.5 LTS
+
+库文件
+------
+librobot_toolbox.a    512K (已合并 libcontrolcan.a)
+
+功能模块
+--------
+✓ MathUtils - 数学工具
+✓ ZlgCan - ZLG CAN 通信
+
+系统依赖
+--------
+- libusb-dev (libusb-0.1, 必需)
+- pthread (通常已安装)
+
+注意事项
+--------
+1. 库文件已合并，无需单独链接 libcontrolcan.a
+2. 仍需链接系统库: usb 和 pthread
+3. 使用 ZLG CAN 时需要添加 -no-pie 链接标志
+4. 注意使用 libusb-0.1 而不是 libusb-1.0
+
+更多信息
+--------
+详见 README.md

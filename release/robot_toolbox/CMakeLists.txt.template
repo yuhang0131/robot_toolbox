@@ -1,0 +1,28 @@
+# Robot Toolbox CMake 配置模板
+# 复制此文件内容到你的 CMakeLists.txt 中
+
+cmake_minimum_required(VERSION 3.10)
+project(YourProject)
+
+set(CMAKE_CXX_STANDARD 14)
+
+# 设置 robot_toolbox 路径
+set(ROBOT_TOOLBOX_DIR ${CMAKE_SOURCE_DIR}/libs/robot_toolbox)
+
+# 添加头文件
+include_directories(${ROBOT_TOOLBOX_DIR}/include)
+
+# 创建可执行文件
+add_executable(your_app main.cpp)
+
+# 链接
+target_link_libraries(your_app
+    ${ROBOT_TOOLBOX_DIR}/lib/librobot_toolbox.a
+    usb        # libusb-0.1
+    pthread
+)
+
+# 如果使用 ZLG CAN，添加 -no-pie
+set_target_properties(your_app PROPERTIES
+    LINK_FLAGS "-no-pie"
+)

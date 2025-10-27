@@ -39,3 +39,26 @@
 
 # debug information files
 *.dwo
+
+# 构建目录
+build/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# IDE配置（保留 .vscode 用于项目配置）
+.idea/
+*.swp
+*.swo
+*~
+
+# 测试和示例的可执行文件
+bin/
+
+# 文档生成
+docs/html/
+docs/latex/
